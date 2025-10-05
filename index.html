@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 1000px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+        .controls { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .controls label { font-weight: bold; }
+        .controls input, .controls select { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+        
+        button { padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background-color 0.2s; }
+        #addButton { background-color: #3498db; color: white; }
+        #addButton:hover { background-color: #2980b9; }
+        #runButton { background-color: #2ecc71; color: white; }
+        #runButton:hover { background-color: #27ae60; }
+        #resetButton { background-color: #e74c3c; color: white; }
+        #resetButton:hover { background-color: #c0392b; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #ecf0f1; color: #333; font-weight: 600; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        
+        .result-table th { background-color: #34495e; color: white; }
+        .result-table td { font-weight: 500; }
+
+        .time-quantum-group { display: flex; align-items: center; gap: 5px; }
+        .time-quantum-group input { width: 60px; text-align: center; }
+        
+        /* Input tabel */
+        #processTable input { width: 90%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; text-align: center; }
+        .priority-col { display: none; } /* Sembunyikan kolom prioritas secara default */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CPU Scheduling Simulator</h1>
+
+        <div class="controls">
+            <label>Pilih Algoritma</label>
+            <select id="algorithmSelect">
+                <option value="fcfs">FCFS</option>
+                <option value="sjf">SJF (Non-Preemptive)</option>
+                <option value="priority">Priority (Non-Preemptive)</option>
+                <option value="rr">Round Robin</option>
+            </select>
+            
+            <div class="time-quantum-group" id="tqGroup" style="display: none;">
+                <label>Time Quantum</label>
+                <input type="number" id="timeQuantum" value="2" min="1">
+            </div>
+
+            <button id="addButton" onclick="addProcess()">+ Tambah Proses</button>
+            <button id="runButton" onclick="runScheduler()">Jalankan</button>
+            <button id="resetButton" onclick="resetInputs()">Reset</button>
+        </div>
+
+        <table id="processTable">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Nama</th>
+                    <th style="width: 25%;">Arrival (AT)</th>
+                    <th style="width: 25%;">Burst (BT)</th>
+                    <th style="width: 20%;" class="priority-col" id="prHeader">Priority (PR)</th>
+                    <th style="width: 15%;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+
+        <p style="margin-top: 20px; font-size: 0.9em; color: #7f8c8d;">Simple, minimal, and clean. (FCFS / SJF / Priority / Round Robin)</p>
+
+        <div class="results" id="results">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
